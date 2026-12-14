@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0e18">
+<title>Mafiya Store | Free Fire Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e18;--panel:#151927;--panel2:#1b2033;--line:#2b3350;--cyan:#ff8a1f;--violet:#ff5a1f;--pink:#ff4f6d;--gold:#ffc83d;--text:#f4f1ec;--muted:#a2a9bf;--green:#35d6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Rubik,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;
+background-image:radial-gradient(ellipse 70% 40% at 50% -10%,#ff6a1f26 0,transparent 60%)}
+.scanline{display:none}
+.announce{background:var(--cyan);color:#1a0d02;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0c0e18f2;backdrop-filter:blur(10px);z-index:100}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;text-decoration:none;color:var(--text)}
+.brand-logo{width:44px;height:44px;border-radius:12px;background:var(--cyan);color:#1a0d02;display:grid;place-items:center;font-size:22px;transform:rotate(-6deg)}
+.brand span{line-height:1.15}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.6px}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lang-select,.nav-btn{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.nav-btn{text-decoration:none;background:var(--green);border-color:var(--green);color:#06241a;transition:filter .2s}
+.nav-btn:hover{filter:brightness(1.08)}
+.hero{text-align:left;padding:56px 0 34px;max-width:720px}
+.hero-badge{display:inline-block;background:#ff8a1f1f;border:1px solid #ff8a1f66;color:var(--gold);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,9vw,72px);line-height:1;margin:0 0 14px;letter-spacing:-1.5px;font-weight:800}
+.hero h1 .grad{color:var(--cyan)}
+.hero p{max-width:540px;margin:0 0 24px;color:var(--muted);line-height:1.65;font-size:16px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:13px}
+.trust li{display:flex;gap:6px;align-items:center}
+.btn{border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn-cyan{background:var(--cyan);color:#1a0d02}
+.btn-pink{background:var(--gold);color:#201700}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.services{padding:18px 0 8px}
+.tabs-hint{text-align:center;color:var(--gold);font-weight:600;font-size:14px;margin-bottom:12px}
+.service-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.service-tab{--tc:#ff8a1f;font:inherit;color:var(--text);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 24%,var(--panel)),var(--panel));border:2px solid color-mix(in srgb,var(--tc) 65%,transparent);border-radius:16px;padding:20px 16px;cursor:pointer;text-align:center;position:relative;transition:transform .25s,background .25s,border-color .25s;animation:ring 2.6s ease-out infinite}
+.service-tab:nth-child(2){--tc:#35d6a0;animation-delay:.5s}
+.service-tab:nth-child(3){--tc:#ff4f6d;animation-delay:1s}
+.service-tab:hover{transform:translateY(-4px)}
+.service-tab .icon{font-size:32px;margin-bottom:8px;display:block;animation:bob 2.2s ease-in-out infinite}
+.service-tab strong{display:block;font-size:17px;margin-bottom:3px}
+.service-tab small{color:#d4d8e6;font-size:13px}
+.service-tab.active{background:var(--tc);border-color:var(--tc);color:#14100a;transform:translateY(-4px) scale(1.03);animation:none;box-shadow:0 12px 30px color-mix(in srgb,var(--tc) 40%,transparent)}
+.service-tab.active small{color:#2a1c0a}
+.service-tab.active .icon{animation:pop .45s ease}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tc) 55%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.socials a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:12px}
+.socials a:hover{border-color:#4a5580;color:var(--text)}
+.socials svg{width:20px;height:20px;flex:none}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin-bottom:24px;animation:fadeUp .4s ease both}
+.panel.active{display:block}
+.panel h2{font-size:clamp(21px,4vw,28px);margin:0 0 8px;display:flex;align-items:center;gap:10px;font-weight:700}
+.panel .sub{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+.price-banner{text-align:center;border:2px dashed var(--gold);background:#ffc83d12;border-radius:14px;padding:18px;margin-bottom:20px}
+.price-banner .big{font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--gold)}
+.price-banner .small{color:#e4dccb;margin-top:4px;font-size:14px}
+.warning{padding:12px 14px;border-radius:10px;background:#ff4f6d14;border:1px solid #ff4f6d55;color:#ffd0d8;font-size:13px;line-height:1.55;margin-bottom:18px}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:600;color:#d8d4ca;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0c0e18;color:#fff;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #ff8a1f2e}
+.field textarea{min-height:72px;resize:vertical}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.stat{padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.stat small{display:block;color:var(--muted);font-size:12px;line-height:1.4;min-height:32px}
+.stat b{display:block;color:var(--gold);font-size:clamp(19px,3.5vw,24px);margin-top:6px;overflow-wrap:anywhere}
+.progress-wrap{margin:14px 0 6px}
+.progress-head{display:flex;justify-content:space-between;gap:10px;color:#cfd3e0;font-size:13px;margin-bottom:7px}
+.progress{height:12px;border-radius:99px;background:#0c0e18;border:1px solid var(--line);overflow:hidden}
+.progress i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.region{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 8px;cursor:pointer;text-align:center;font:inherit;font-size:14px;font-weight:600;transition:.15s}
+.region:hover{border-color:#4a5580}
+.region.active{border-color:var(--cyan);background:#ff8a1f1f;color:var(--gold)}
+.pkg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pkg-tab{padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center;transition:.2s}
+.pkg-tab.active.blue{border-color:var(--pink);background:#ff4f6d1f}
+.pkg-tab.active.green{border-color:var(--green);background:#35d6a01f}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+.plan{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.2s;cursor:pointer;position:relative}
+.plan:hover{transform:translateY(-3px);border-color:#4a5580}
+.plan.selected{border-color:var(--pink);box-shadow:0 0 0 2px #ff4f6d55}
+.plan.green.selected{border-color:var(--green);box-shadow:0 0 0 2px #35d6a055}
+.plan .days{color:var(--muted);font-size:12px;font-weight:600}
+.plan .likes{font-size:21px;font-weight:800;margin:6px 0 2px}
+.plan .price{font-size:19px;font-weight:800;color:var(--gold)}
+.plan .choose{width:100%;margin-top:10px;padding:9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;font-size:13px}
+.plan.selected .choose{background:var(--pink);border-color:transparent}
+.plan.green.selected .choose{background:var(--green);color:#06241a}
+.tablebox{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+th{position:sticky;top:0;background:var(--panel2);color:var(--gold);z-index:1}
+tbody tr:nth-child(even){background:#ffffff06}
+tbody tr:hover{background:#ff8a1f12}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.pay-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.6}
+.pay-card b{display:block;color:var(--gold);margin-bottom:4px;font-size:15px}
+.pay-card span{font-size:13px;color:#cfd3e0;overflow-wrap:anywhere}
+.payment-list{display:grid;gap:8px;margin:10px 0}
+.payment-option{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#0c0e18;border-radius:10px;cursor:pointer;transition:.15s}
+.payment-option:has(input:checked){border-color:var(--cyan);background:#ff8a1f14}
+.payment-option input{accent-color:var(--cyan);width:16px;height:16px;flex:none}
+.pay-logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none;color:#fff}
+.pay-logo.bank{background:#3569a8}
+.pay-logo.binance{background:#f3ba2f;color:#171717}
+.pay-logo.ez{background:#087d45}
+.summary-box{background:#0c0e18;border:1px dashed var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.sumrow{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;padding:4px 0}
+.sumrow strong{color:#fff}
+.sumrow.total{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-size:18px;font-weight:800;color:#fff}
+.order-layout{display:grid;grid-template-columns:1fr .9fr;gap:16px;align-items:start}
+.tip{padding:11px 13px;border-left:3px solid var(--cyan);border-radius:8px;background:#ff8a1f12;color:#d4cfc2;font-size:13px;line-height:1.6;margin-top:14px}
+.footer{text-align:center;color:#7b8199;font-size:13px;padding:28px 8px 40px;border-top:1px solid var(--line);margin-top:20px}
+.footer a{color:var(--gold);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:800px){.service-tabs{grid-template-columns:1fr}.grid-2,.order-layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.nav{flex-wrap:wrap}}
+@media(max-width:480px){.cards{gap:8px}.plan{padding:12px}.plan .likes{font-size:17px}.plan .price{font-size:16px}.hero{padding:34px 0 24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="announce" data-en="Fast replies on WhatsApp · Level Boost from Rs. 600 / day" data-si="WhatsApp හරහා ඉක්මන් පිළිතුරු · Level Boost රු. 600 / දිනයෙන් පටන්">Fast replies on WhatsApp · Level Boost from Rs. 600 / day</div>
+
+<header class="wrap">
+  <nav class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-logo">⚡</span>
+      <span>MAFIYA STORE<br><small>FREE FIRE SERVICES</small></span>
+    </a>
+    <div class="nav-right">
+      <select class="lang-select" id="lang" aria-label="Language">
+        <option value="en">🇬🇧 English</option>
+        <option value="si">🇱🇰 සිංහල</option>
+      </select>
+      <a class="nav-btn" href="https://wa.me/94789617466" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-badge">⚡ CYBER · FAST · WHATSAPP ORDERS</div>
+    <h1>MAFIYA <span class="grad">STORE</span></h1>
+    <p data-en="Level Boost · Guild Glory · Auto Likes — pick a service, fill details, order via WhatsApp." data-si="Level Boost · Guild Glory · Auto Likes — සේවාවක් තෝරා විස්තර පුරවා WhatsApp හරහා ඇණවුම් කරන්න.">Level Boost · Guild Glory · Auto Likes — pick a service, fill details, order via WhatsApp.</p>
+    <div class="hero-btns">
+      <a class="btn btn-cyan" href="#services">🛒 View Services</a>
+      <a class="btn btn-ghost" href="#payments">💳 Payments</a>
+    </div>
+    <ul class="trust"><li data-en="⚡ Fast start" data-si="⚡ ඉක්මන් ආරම්භය">⚡ Fast start</li><li data-en="💬 WhatsApp support" data-si="💬 WhatsApp සහාය">💬 WhatsApp support</li><li data-en="🔒 We never ask for your password" data-si="🔒 මුරපදය කිසිවිටක් නොඉල්ලයි">🔒 We never ask for your password</li></ul>
+  </section>
+
+  <section class="services" id="services">
+    <p class="tabs-hint" data-en="👇 Choose a service — tap to switch" data-si="👇 සේවාවක් තෝරන්න — මාරු කරලා බලන්න">👇 Choose a service — tap to switch</p>
+    <div class="service-tabs">
+      <button class="service-tab active" data-panel="boost">
+        <span class="icon">📈</span>
+        <strong data-en="Level Boost" data-si="Level Boost">Level Boost</strong>
+        <small data-en="Rs. 600 / Day · ~100K XP" data-si="රු. 600 / දිනය · ~100K XP">Rs. 600 / Day · ~100K XP</small>
+      </button>
+      <button class="service-tab" data-panel="glory">
+        <span class="icon">🛡️</span>
+        <strong data-en="Guild Glory" data-si="Guild Glory">Guild Glory</strong>
+        <small data-en="4 Bots = Rs. 500 · ~400K" data-si="4 Bots = රු. 500 · ~400K">4 Bots = Rs. 500 · ~400K</small>
+      </button>
+      <button class="service-tab" data-panel="likes">
+        <span class="icon">❤️</span>
+        <strong data-en="Auto Likes" data-si="Auto Likes">Auto Likes</strong>
+        <small data-en="200 / 1000 Likes Daily" data-si="දිනකට 200 / 1000 Likes">200 / 1000 Likes Daily</small>
+      </button>
+    </div>
+
+    <!-- ========== LEVEL BOOST ========== -->
+    <div class="panel active" id="panel-boost">
+      <h2>📈 <span data-en="FF Level Boost" data-si="FF Level Boost">FF Level Boost</span></h2>
+      <p class="sub" data-en="XP Calculator · Daily packages · Level 1–100 chart" data-si="XP කැල්කියුලේටරය · දෛනික පැකේජ · Level 1–100 වගුව">XP Calculator · Daily packages · Level 1–100 chart</p>
+
+      <div class="price-banner">
+        <div class="big">Rs. 600 / Day</div>
+        <div class="small">$2 per day · Daily XP target: about 100,000</div>
+      </div>
+      <p class="warning" data-en="⚠️ Account restrictions cannot be ruled out. Third-party or automated boosting may carry account risks. Never share your password, OTP, or login details." data-si="⚠️ Account restriction අවදානම සම්පූර්ණයෙන්ම නැති බවට සහතිකයක් නැහැ. Password, OTP හෝ login details කිසිවිටෙකත් ලබා දෙන්න එපා.">⚠️ Account restrictions cannot be ruled out. Third-party or automated boosting may carry account risks. Never share your password, OTP, or login details.</p>
+
+      <h3 style="font-size:16px;margin:0 0 12px;color:var(--cyan)" data-en="🎯 XP & Level Calculator" data-si="🎯 XP සහ Level කැල්කියුලේටරය">🎯 XP & Level Calculator</h3>
+      <p class="sub" data-en="Pick your current level, then type any XP amount — the result shows which level it takes you to." data-si="දැනට ඉන්න Level එක තෝරලා, කැමති XP ගානක් දාන්න — ඒකෙන් ඔයා යන Level එක පහළින් පෙන්නනවා.">Pick your current level, then type any XP amount — the result shows which level it takes you to.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="b-level" data-en="Your current level" data-si="ඔයාගේ දැනට තියෙන Level එක">Your current level</label>
+          <select id="b-level"></select>
+        </div>
+        <div class="field">
+          <label for="b-add" data-en="XP to add (any amount)" data-si="එකතු කරන XP ගණන (කැමති ගානක්)">XP to add (any amount)</label>
+          <input id="b-add" type="number" min="0" step="1" inputmode="numeric" placeholder="Example: 100, 20, 100000">
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small data-en="Your current level" data-si="දැනට ඇති Level">Your current level</small><b id="b-cur">—</b></div>
+        <div class="stat"><small data-en="Level after adding XP" data-si="XP එකතු කළාම Level">Level after adding XP</small><b id="b-after-lv">—</b></div>
+        <div class="stat"><small data-en="XP in that level after adding" data-si="XP එකතු කළාම ඒ Level එකේ XP">XP in that level after adding</small><b id="b-after">—</b></div>
+        <div class="stat"><small data-en="XP still needed for next level" data-si="ඊළඟ Level එකට තව අවශ්‍ය XP">XP still needed for next level</small><b id="b-next">—</b></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span data-en="Progress in level after adding XP" data-si="XP එකතු කළාම Level එකේ ප්‍රගතිය">Progress in level after adding XP</span><strong id="b-pct">—</strong></div>
+        <div class="progress"><i id="b-bar"></i></div>
+      </div>
+      <button class="btn btn-cyan" style="width:100%;margin-top:10px" id="b-calc" data-en="CALCULATE MY LEVEL" data-si="මගේ LEVEL එක ගණනය කරන්න">CALCULATE MY LEVEL</button>
+      <p class="tip" data-en="How leveling works: Each level needs its own XP (from 0). When that amount is full you go to the next level and XP starts at 0 again. Example: Level 99 → 100 needs about 1,907,288 XP inside Level 99. 100K XP/day is only an estimate." data-si="Level යන විදිහ: එක් එක් Level එකට XP ප්‍රමාණයක් තියෙනවා (0 ඉඳන් ගණන් කරනවා). ඒ ගාන ඉවර වුණාම ඊළඟ Level එකට යනවා, XP නැවත 0 ඉඳන් පටන් ගන්නවා. උදා: Level 99 → 100 සඳහා Level 99 ඇතුළේ XP 1,907,288ක් අවශ්‍යයි. දිනකට 100K XP යනු ඇස්තමේන්තුවක් පමණයි.">How leveling works: Each level needs its own XP (from 0). When that amount is full you go to the next level and XP starts at 0 again. Example: Level 99 → 100 needs about 1,907,288 XP inside Level 99. 100K XP/day is only an estimate.</p>
+
+      <h3 style="font-size:16px;margin:22px 0 10px;color:var(--cyan)" data-en="📈 Level XP Chart (1–100)" data-si="📈 Level XP වගුව (1–100)">📈 Level XP Chart (1–100)</h3>
+      <p class="sub" data-en="XP needed inside each level (from 0) to reach the next level. After level-up the counter resets to 0. Reference values — in-game may change." data-si="එක් එක් Level එක ඇතුළේ (0 ඉඳන්) ඊළඟ Level එකට යාමට අවශ්‍ය XP. Level-up වුණාම XP නැවත 0 වෙනවා. Reference අගයන් — game එකේ වෙනස් විය හැක.">XP needed inside each level (from 0) to reach the next level. After level-up the counter resets to 0. Reference values — in-game may change.</p>
+      <div class="tablebox"><table><thead><tr><th>Level</th><th data-en="XP needed inside this level" data-si="මේ Level එක ඇතුළේ අවශ්‍ය XP">XP needed inside this level</th></tr></thead><tbody id="b-chart"></tbody></table></div>
+
+      <h3 style="font-size:16px;margin:22px 0 10px;color:var(--cyan)" data-en="🛒 Daily Boost Order" data-si="🛒 Boost ඇණවුම">🛒 Daily Boost Order</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label for="b-days" data-en="Number of days" data-si="දින ගණන">Number of days</label>
+          <select id="b-days"><option value="">Select days</option></select>
+        </div>
+        <div class="field">
+          <label for="b-uid" data-en="Free Fire UID (optional)" data-si="Free Fire UID (අත්‍යවශ්‍ය නැහැ)">Free Fire UID (optional)</label>
+          <input id="b-uid" placeholder="UID">
+        </div>
+      </div>
+      <div class="field">
+        <label for="b-name" data-en="Customer name" data-si="ඔබේ නම">Customer name</label>
+        <input id="b-name" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="b-pay" data-en="Payment method" data-si="ගෙවීමේ ක්‍රමය">Payment method</label>
+        <select id="b-pay">
+          <option>Binance Pay / USDT</option>
+          <option>EZ Cash</option>
+          <option>Bank Transfer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="b-note" data-en="Note (optional)" data-si="සටහන (අත්‍යවශ්‍ය නැහැ)">Note (optional)</label>
+        <textarea id="b-note" rows="2"></textarea>
+      </div>
+      <div class="stats">
+        <div class="stat"><small data-en="Estimated XP target" data-si="ඇස්තමේන්තු XP ඉලක්කය">Estimated XP target</small><b id="b-target">—</b></div>
+        <div class="stat"><small data-en="Total price" data-si="මුළු මුදල">Total price</small><b id="b-total">—</b></div>
+      </div>
+      <button class="btn btn-pink" style="width:100%" id="b-order" data-en="📲 ORDER VIA WHATSAPP" data-si="📲 WHATSAPP හරහා ඇණවුම් කරන්න">📲 ORDER VIA WHATSAPP</button>
+    </div>
+
+    <!-- ========== GUILD GLORY ========== -->
+    <div class="panel" id="panel-glory">
+      <h2>🛡️ <span data-en="Guild Glory" data-si="Guild Glory">Guild Glory</span></h2>
+      <p class="sub" data-en="Select your server and send your order through WhatsApp." data-si="ඔබගේ සර්වරය තෝරා WhatsApp හරහා ඇණවුම යවන්න.">Select your server and send your order through WhatsApp.</p>
+
+      <div class="price-banner">
+        <div class="big">4 BOTS = Rs. 500</div>
+        <div class="small" data-en="400K AVG GLORY · One package = Rs. 500" data-si="සාමාන්‍ය Glory 400K · එක් පැකේජයක් = රු. 500">400K AVG GLORY · One package = Rs. 500</div>
+      </div>
+
+      <h3 style="font-size:16px;margin:0 0 12px;color:var(--cyan)" data-en="🌍 Select Guild Server" data-si="🌍 Guild සර්වරය තෝරන්න">🌍 Select Guild Server</h3>
+      <div class="regions" id="g-regions">
+        <button class="region active" data-name="India">🇮🇳 India</button>
+        <button class="region" data-name="Bangladesh">🇧🇩 Bangladesh</button>
+        <button class="region" data-name="Pakistan">🇵🇰 Pakistan</button>
+        <button class="region" data-name="Brazil">🇧🇷 Brazil</button>
+        <button class="region" data-name="Middle East">🕌 Middle East</button>
+        <button class="region" data-name="North America">🌎 North America</button>
+        <button class="region" data-name="Europe">🇪🇺 Europe</button>
+        <button class="region" data-name="Indonesia">🇮🇩 Indonesia</button>
+        <button class="region" data-name="Russia">🇷🇺 Russia</button>
+        <button class="region" data-name="Singapore">🇸🇬 Singapore</button>
+        <button class="region" data-name="Thailand">🇹🇭 Thailand</button>
+        <button class="region" data-name="United States">🇺🇸 United States</button>
+        <button class="region" data-name="Vietnam">🇻🇳 Vietnam</button>
+        <button class="region" data-name="Other">➕ Other</button>
+      </div>
+
+      <div class="field">
+        <label for="g-id" data-en="Guild ID" data-si="Guild ID අංකය">Guild ID</label>
+        <input id="g-id" placeholder="Enter your Guild ID" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="g-name" data-en="Guild Name" data-si="Guild නම">Guild Name</label>
+        <input id="g-name" placeholder="Enter your Guild Name">
+      </div>
+      <div class="field">
+        <label for="g-customer" data-en="Your Name" data-si="ඔබගේ නම">Your Name</label>
+        <input id="g-customer" placeholder="Enter your name">
+      </div>
+      <div class="field">
+        <label for="g-qty" data-en="Number of Packages" data-si="පැකේජ ගණන">Number of Packages</label>
+        <select id="g-qty">
+          <option value="" selected disabled>Select package count</option>
+        </select>
+      </div>
+      <div class="price-banner" style="padding:14px;margin:12px 0">
+        <div style="color:var(--muted);font-size:13px" data-en="Total Amount" data-si="මුළු මුදල">Total Amount</div>
+        <div class="big" id="g-total" style="font-size:28px">Rs. 500</div>
+      </div>
+      <div class="field">
+        <label for="g-pay" data-en="Payment Method" data-si="ගෙවීමේ ක්‍රමය">Payment Method</label>
+        <select id="g-pay">
+          <option>Binance Pay / USDT</option>
+          <option>EZ Cash</option>
+          <option>Bank Transfer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="g-note" data-en="Note (optional)" data-si="සටහන (අත්‍යවශ්‍ය නොවේ)">Note (optional)</label>
+        <textarea id="g-note" placeholder="Any additional details..."></textarea>
+      </div>
+      <button class="btn btn-pink" style="width:100%" id="g-order" data-en="📲 Order via WhatsApp" data-si="📲 WhatsApp හරහා ඇණවුම් කරන්න">📲 Order via WhatsApp</button>
+      <p class="tip" data-en="Never share your game password, OTP, or account login details. Service availability may vary by server." data-si="Game password, OTP හෝ login විස්තර කිසිවිටෙක ලබා නොදෙන්න. සර්වරය අනුව සේවාව වෙනස් විය හැක.">Never share your game password, OTP, or account login details. Service availability may vary by server.</p>
+    </div>
+
+    <!-- ========== AUTO LIKES ========== -->
+    <div class="panel" id="panel-likes">
+      <h2>❤️ <span data-en="FF Auto Likes" data-si="FF Auto Likes">FF Auto Likes</span></h2>
+      <p class="sub" data-en="Choose a likes package, add your player details and order via WhatsApp." data-si="Likes package එකක් තෝරා player විස්තර දාලා WhatsApp හරහා ඇණවුම් කරන්න.">Choose a likes package, add your player details and order via WhatsApp.</p>
+
+      <div class="pkg-tabs">
+        <button class="pkg-tab active blue" data-type="blue">💗 200 LIKES · DAILY</button>
+        <button class="pkg-tab" data-type="green">⚡ 1,000 LIKES · DAILY</button>
+      </div>
+      <div class="cards" id="l-cards"></div>
+
+      <div class="order-layout" style="margin-top:20px">
+        <div>
+          <h3 style="font-size:16px;margin:0 0 12px;color:var(--cyan)" data-en="📝 Customer Details" data-si="📝 පාරිභෝගික විස්තර">📝 Customer Details</h3>
+          <div class="field">
+            <label for="l-name" data-en="Your name *" data-si="ඔබේ නම *">Your name *</label>
+            <input id="l-name" placeholder="Enter your name">
+          </div>
+          <div class="field">
+            <label for="l-region" data-en="🌍 Free Fire Region *" data-si="🌍 Free Fire Region *">🌍 Free Fire Region *</label>
+            <select id="l-region">
+              <option value="">Choose your region</option>
+              <option value="🇧🇩 Bangladesh">🇧🇩 Bangladesh</option>
+              <option value="🇧🇷 Brazil">🇧🇷 Brazil</option>
+              <option value="🌐 CIS">🌐 CIS</option>
+              <option value="🇪🇺 Europe">🇪🇺 Europe</option>
+              <option value="🇮🇳 India">🇮🇳 India</option>
+              <option value="🇮🇩 Indonesia">🇮🇩 Indonesia</option>
+              <option value="🇲🇾 Malaysia">🇲🇾 Malaysia</option>
+              <option value="🌍 Middle East">🌍 Middle East</option>
+              <option value="🌎 North America">🌎 North America</option>
+              <option value="🇵🇰 Pakistan">🇵🇰 Pakistan</option>
+              <option value="🇸🇬 Singapore">🇸🇬 Singapore</option>
+              <option value="🇹🇼 Taiwan">🇹🇼 Taiwan</option>
+              <option value="🇹🇭 Thailand">🇹🇭 Thailand</option>
+              <option value="🇻🇳 Vietnam">🇻🇳 Vietnam</option>
+              <option value="🏳️ Other">🏳️ Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="l-uid" data-en="Player UID / Profile link *" data-si="Player UID / Profile Link *">Player UID / Profile link *</label>
+            <input id="l-uid" placeholder="Enter UID or profile link">
+          </div>
+          <div class="field">
+            <label for="l-note" data-en="Additional note (optional)" data-si="අමතර සටහන (අත්‍යවශ්‍ය නැත)">Additional note (optional)</label>
+            <textarea id="l-note" placeholder="Any extra information..."></textarea>
+          </div>
+          <div class="field">
+            <label data-en="💳 Payment Method *" data-si="💳 ගෙවීමේ ක්‍රමය *">💳 Payment Method *</label>
+            <div class="payment-list">
+              <label class="payment-option">
+                <input type="radio" name="l-pay" value="Binance Pay — ID: 1058533327 (usar-mafiay)">
+                <span class="pay-logo binance">B</span>
+                <span><strong>Binance Pay</strong><br><small style="color:var(--muted)">ID: 1058533327 · usar-mafiay</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="l-pay" value="EZ Cash — 0772285808">
+                <span class="pay-logo ez">EZ</span>
+                <span><strong>EZ Cash</strong><br><small style="color:var(--muted)">0772285808</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="l-pay" value="Bank Transfer">
+                <span class="pay-logo bank">🏦</span>
+                <span><strong>Bank Transfer</strong><br><small style="color:var(--muted)">Details from seller</small></span>
+              </label>
+            </div>
+          </div>
+          <button class="btn btn-pink" style="width:100%" id="l-order" data-en="📲 Send Order on WhatsApp" data-si="📲 WhatsApp හරහා Order කරන්න">📲 Send Order on WhatsApp</button>
+          <p class="tip" data-en="Never share your game password or verification codes. Make sure UID / profile is correct." data-si="Game password හෝ verification codes ලබා නොදෙන්න. UID / profile නිවැරදි බව තහවුරු කරගන්න.">Never share your game password or verification codes. Make sure UID / profile is correct.</p>
+        </div>
+        <aside>
+          <h3 style="font-size:16px;margin:0 0 12px;color:var(--cyan)" data-en="🛍️ Order Summary" data-si="🛍️ Order විස්තර">🛍️ Order Summary</h3>
+          <div class="summary-box">
+            <div class="sumrow"><span data-en="Package" data-si="Package">Package</span><strong id="l-s-pkg">💗 200 LIKES · DAILY</strong></div>
+            <div class="sumrow"><span data-en="Duration" data-si="කාලය">Duration</span><strong id="l-s-dur">1 Day</strong></div>
+            <div class="sumrow"><span data-en="Likes" data-si="Likes">Likes</span><strong id="l-s-likes">200</strong></div>
+            <div class="sumrow total"><span data-en="Total" data-si="මුළු මුදල">Total</span><strong id="l-s-price">Rs. 60</strong></div>
+          </div>
+          <p class="sub" style="margin-top:10px" data-en="Select another package to update this summary." data-si="Summary යාවත්කාලීන කිරීමට වෙනත් package එකක් තෝරන්න.">Select another package to update this summary.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section class="panel active" id="payments" style="display:block;margin-top:8px">
+    <h2>💳 <span data-en="Payment Methods" data-si="ගෙවීමේ ක්‍රම">Payment Methods</span></h2>
+    <div class="pay-grid">
+      <div class="pay-card">
+        <b>Binance Pay / USDT</b>
+        <span>Pay ID: 1058533327<br>Name: usar-mafiay</span>
+      </div>
+      <div class="pay-card">
+        <b>EZ Cash</b>
+        <span>0772285808</span>
+      </div>
+      <div class="pay-card">
+        <b>Bank Transfer</b>
+        <span data-en="Details will be provided by the seller." data-si="බැංකු විස්තර විකුණුම්කරු විසින් ලබා දෙනු ඇත.">Details will be provided by the seller.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Mafiya Store · Independent service · Not affiliated with Garena</p>
+    <p style="margin-top:6px"><a href="https://wa.me/94789617466" target="_blank" rel="noopener">WhatsApp +94 78 961 7466</a></p>
+    <div class="socials">
+      <a href="https://www.youtube.com/@PHTUTUvA.1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.8l5.2 3.2-5.2 3.2z" fill="#fff"/></svg><span>YouTube</span></a>
+      <a href="https://www.tiktok.com/@cyber_mafia20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#111"/><g transform="translate(2.4 3) scale(.8)"><path d="M16.5 3h-2.7v11.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.9a5.3 5.3 0 1 0 4.5 5.3V8.6a6.3 6.3 0 0 0 3.7 1.2V7.1c-2 0-3.7-1.6-3.7-4.1z" fill="#25f4ee" transform="translate(-.9 .7)"/><path d="M16.5 3h-2.7v11.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.9a5.3 5.3 0 1 0 4.5 5.3V8.6a6.3 6.3 0 0 0 3.7 1.2V7.1c-2 0-3.7-1.6-3.7-4.1z" fill="#fe2c55" transform="translate(.9 -.7)"/><path d="M16.5 3h-2.7v11.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.9a5.3 5.3 0 1 0 4.5 5.3V8.6a6.3 6.3 0 0 0 3.7 1.2V7.1c-2 0-3.7-1.6-3.7-4.1z" fill="#fff"/></g></svg><span>@cyber_mafia20</span></a>
+      <a href="https://t.me/+94767861594" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#229ed9"/><path d="M5.2 11.8l12-4.7c.6-.2 1.1.1.9 1l-2 9.6c-.1.7-.6.9-1.2.6l-3.1-2.3-1.5 1.4c-.2.2-.3.3-.7.3l.3-3.2 5.8-5.2c.3-.2-.1-.4-.4-.2l-7.2 4.5-3.1-1c-.7-.2-.7-.7.2-1z" fill="#fff"/></svg><span>Telegram +94 76 786 1594</span></a>
+    </div>
+  </footer>
+</main>
+
+<script>
+const WA = '94789617466';
+const xpAt = [0,48,202,544,1012,1844,2792,3800,4870,6004,7192,8448,9760,11140,12566,14060,15610,17224,18902,20632,22424,24278,26192,28166,30200,32294,34448,37804,41274,44870,48582,53394,58566,64096,69994,76260,83506,91128,99322,108092,120144,133266,147472,162760,179126,196572,215368,235316,257010,279860,304056,348318,394982,444044,495508,549364,633756,721744,813336,908522,1041438,1180352,1325266,1476184,1634300,1840946,2056594,2281242,2514880,2757530,3059506,3372284,3699456,4041030,4397002,4829104,5282204,5756304,6251404,6767502,7381324,8043154,8752982,9510808,10316638,11277190,12291748,13360304,14482858,15659418,17026708,18453990,19941280,21488570,23095858,24763138,26490428,28277708,30124996,32032284];
+const fmt = n => Math.floor(n).toLocaleString('en-US');
+const $ = id => document.getElementById(id);
+
+/* Language */
+function applyLang() {
+  const si = $('lang').value === 'si';
+  document.documentElement.lang = si ? 'si' : 'en';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = si ? (el.dataset.si || el.dataset.en) : el.dataset.en;
+  });
+  // Refresh XP placeholder based on selected level + language
+  $('b-level').dispatchEvent(new Event('change'));
+  $('b-name').placeholder = si ? 'ඔබේ නම' : 'Your name';
+  $('b-uid').placeholder = 'UID';
+  $('g-id').placeholder = si ? 'Guild ID අංකය' : 'Enter your Guild ID';
+  $('g-name').placeholder = si ? 'Guild නම' : 'Enter your Guild Name';
+  $('g-customer').placeholder = si ? 'ඔබගේ නම' : 'Enter your name';
+  $('g-note').placeholder = si ? 'අමතර විස්තර...' : 'Any additional details...';
+  $('l-name').placeholder = si ? 'ඔබේ නම ඇතුළත් කරන්න' : 'Enter your name';
+  $('l-uid').placeholder = si ? 'UID හෝ Profile Link' : 'Enter UID or profile link';
+  $('l-note').placeholder = si ? 'අමතර විස්තර...' : 'Any extra information...';
+  const days0 = $('b-days').options[0];
+  if (days0) days0.text = si ? 'දින ගණන තෝරන්න' : 'Select days';
+}
+$('lang').addEventListener('change', applyLang);
+
+/* Service tabs */
+document.querySelectorAll('.service-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.service-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => {
+      if (p.id && p.id.startsWith('panel-')) p.classList.remove('active');
+    });
+    tab.classList.add('active');
+    const panel = $('panel-' + tab.dataset.panel);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+/* ===== LEVEL BOOST ===== */
+for (let i = 1; i <= 100; i++) $('b-level').add(new Option('Level ' + i, i));
+$('b-level').value = '1';
+for (let i = 1; i <= 30; i++) $('b-days').add(new Option(i + ' Day' + (i > 1 ? 's' : ''), i));
+$('b-chart').innerHTML = Array.from({ length: 99 }, (_, i) =>
+  `<tr><td>${i + 1}</td><td>${fmt(xpAt[i + 1] - xpAt[i])}</td></tr>`
+).join('');
+
+/*
+  XP model (Free Fire style):
+  - xpAt[i] = TOTAL (cumulative) XP needed to reach level i+1   (xpAt[0]=0 -> Level 1, xpAt[99]=32,032,284 -> Level 100)
+  - XP needed INSIDE level L to reach L+1 = total(L+1) - total(L) = xpAt[L] - xpAt[L-1]
+  - When you level up, the in-level XP counter resets to 0
+  - Example: Level 99 -> 100 needs xpAt[99] - xpAt[98] = 1,907,288 XP
+*/
+function reqFor(level) {
+  // XP required inside this level to go to level+1
+  if (level < 1 || level >= 100) return 0;
+  return xpAt[level] - xpAt[level - 1];
+}
+
+function calcBoost() {
+  const level = Number($('b-level').value);
+  let earned = 0;
+  const addRaw = $('b-add').value;
+  const add = addRaw.trim() === '' ? 0 : Number(addRaw);
+
+  if (!Number.isInteger(level) || level < 1 || level > 100 || !Number.isFinite(earned) || earned < 0 || !Number.isFinite(add) || add < 0) {
+    alert($('lang').value === 'si'
+      ? 'Level එක තෝරලා, ඒ Level එක ඇතුළේ දැනට තියෙන XP ගණන දාන්න (0 ඉඳන්).'
+      : 'Select your current level and enter the XP you already have inside that level (starts from 0).');
+    return;
+  }
+
+  // Already max level
+  if (level === 100) {
+    $('b-cur').textContent = 'Level 100';
+    $('b-after-lv').textContent = 'MAX LEVEL';
+    $('b-after').textContent = '—';
+    $('b-next').textContent = 'MAX LEVEL';
+    $('b-pct').textContent = '100%';
+    $('b-bar').style.width = '100%';
+    return;
+  }
+
+  // Normalize: if user entered more XP than this level needs, level up first
+  let lv = level;
+  let xp = earned;
+  let safety = 0;
+  while (lv < 100 && xp >= reqFor(lv) && safety++ < 120) {
+    xp -= reqFor(lv);
+    lv++;
+  }
+  if (lv === 100) {
+    // They were already effectively maxed with the XP they entered
+    $('b-cur').textContent = 'Level ' + level;
+    $('b-after-lv').textContent = 'MAX LEVEL';
+    $('b-after').textContent = fmt(xp);
+    $('b-next').textContent = 'MAX LEVEL';
+    $('b-pct').textContent = '100%';
+    $('b-bar').style.width = '100%';
+    return;
+  }
+
+  // Add the XP the user typed (counted inside current level, then overflows to next)
+  xp += add;
+  safety = 0;
+  while (lv < 100 && xp >= reqFor(lv) && safety++ < 120) {
+    xp -= reqFor(lv);
+    lv++;
+  }
+
+  if (lv >= 100) {
+    $('b-cur').textContent = 'Level ' + level;
+    $('b-after-lv').textContent = 'MAX LEVEL';
+    $('b-after').textContent = fmt(xp);
+    $('b-next').textContent = 'MAX LEVEL';
+    $('b-pct').textContent = '100%';
+    $('b-bar').style.width = '100%';
+    return;
+  }
+
+  const need = reqFor(lv);           // XP needed to leave the level we landed on
+  const needed = Math.max(0, need - xp);
+  const progress = need > 0 ? Math.max(0, Math.min(100, (xp / need) * 100)) : 100;
+
+  $('b-cur').textContent = 'Level ' + level;
+  $('b-after-lv').textContent = 'Level ' + lv;
+  // XP currently sitting inside the level after the boost (resets on each level-up)
+  $('b-after').textContent = fmt(xp) + ' / ' + fmt(need);
+  $('b-next').textContent = fmt(needed);
+  $('b-pct').textContent = progress.toFixed(2) + '%';
+  $('b-bar').style.width = progress + '%';
+}
+
+$('b-calc').addEventListener('click', calcBoost);
+$('b-add').addEventListener('keydown', e => { if (e.key === 'Enter') calcBoost(); });
+// Set initial placeholder for Level 1
+$('b-level').dispatchEvent(new Event('change'));
+$('b-days').addEventListener('change', () => {
+  const d = Number($('b-days').value);
+  $('b-target').textContent = d ? fmt(d * 100000) + ' XP' : '—';
+  $('b-total').textContent = d ? 'Rs. ' + fmt(d * 600) : '—';
+});
+$('b-order').addEventListener('click', () => {
+  const d = Number($('b-days').value), name = $('b-name').value.trim();
+  if (!d || !name) {
+    alert($('lang').value === 'si' ? 'දින ගණන තෝරලා නම දාන්න.' : 'Please select days and enter your name.');
+    return;
+  }
+  const msg = `⚡ MAFIYA STORE — FF LEVEL BOOST ORDER\nDays: ${d}\nPrice: Rs. ${d * 600}\nEstimated XP target: ${d * 100000}\nCurrent level: ${$('b-level').value}\nXP to add: ${$('b-add').value || 'Not entered'}\nUID: ${$('b-uid').value || 'Not provided'}\nCustomer: ${name}\nPayment: ${$('b-pay').value}\nNote: ${$('b-note').value || 'None'}`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+/* ===== GUILD GLORY ===== */
+let selectedRegion = 'India';
+document.querySelectorAll('#g-regions .region').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#g-regions .region').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    selectedRegion = b.dataset.name;
+  });
+});
+for (let i = 1; i <= 20; i++) $('g-qty').add(new Option(i + ' package' + (i > 1 ? 's' : ''), i));
+function updateGTotal() {
+  const q = parseInt($('g-qty').value, 10);
+  if (!Number.isFinite(q) || q < 1) { $('g-total').textContent = 'Select packages'; return; }
+  $('g-total').textContent = 'Rs. ' + (q * 500).toLocaleString('en-LK');
+}
+$('g-qty').addEventListener('change', updateGTotal);
+$('g-order').addEventListener('click', () => {
+  const guild = $('g-id').value.trim(), gname = $('g-name').value.trim(), customer = $('g-customer').value.trim();
+  const qty = parseInt($('g-qty').value, 10);
+  if (!guild || !customer) {
+    alert($('lang').value === 'si' ? 'Guild ID සහ ඔබගේ නම ඇතුළත් කරන්න.' : 'Please enter Guild ID and your name.');
+    return;
+  }
+  if (!Number.isFinite(qty) || qty < 1) {
+    alert($('lang').value === 'si' ? 'පැකේජ ගණන තෝරන්න.' : 'Please select number of packages.');
+    return;
+  }
+  const total = qty * 500;
+  const msg = `🛡️ MAFIYA STORE — GUILD GLORY ORDER\n--------------------\nPackage: 4 Bots = Rs. 500\nAverage Glory: 400K\nPackage Count: ${qty}\nTotal: Rs. ${total}\nServer: ${selectedRegion}\nGuild ID: ${guild}\nGuild Name: ${gname || 'Not provided'}\nCustomer: ${customer}\nPayment: ${$('g-pay').value}\nNote: ${$('g-note').value || 'None'}`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+/* ===== AUTO LIKES ===== */
+const plans = {
+  blue: [['1 Day','200',60],['15 Days','3,300',480],['30 Days','6,600',960],['60 Days','13,200',1920],['90 Days','19,800',2880],['120 Days','26,400',3840],['240 Days','52,800',7680],['480 Days','105,600',15300]],
+  green: [['1 Day','1,000',600],['7 Days','7,000',1500],['15 Days','15,000',3000],['30 Days','30,000',6000],['60 Days','60,000',12000],['90 Days','90,000',18000],['120 Days','120,000',24000],['200 Days','240,000',45000]]
+};
+let likeType = 'blue', likeSel = 0;
+function money(n) { return 'Rs. ' + Number(n).toLocaleString('en-LK'); }
+function renderLikes() {
+  const list = plans[likeType];
+  if (likeSel >= list.length) likeSel = 0;
+  document.querySelectorAll('.pkg-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.type === likeType);
+    b.classList.toggle('blue', b.dataset.type === 'blue' && likeType === 'blue');
+    b.classList.toggle('green', b.dataset.type === 'green' && likeType === 'green');
+  });
+  $('l-cards').innerHTML = list.map((p, i) =>
+    `<article class="plan ${likeType} ${i === likeSel ? 'selected' : ''}" data-i="${i}">
+      <div class="days">${p[0]}</div>
+      <div class="likes">${p[1]} Likes</div>
+      <div class="price">${money(p[2])}</div>
+      <button class="choose">${i === likeSel ? '✓ Selected' : 'Select'}</button>
+    </article>`
+  ).join('');
+  document.querySelectorAll('#l-cards .plan').forEach(el => {
+    el.addEventListener('click', () => { likeSel = Number(el.dataset.i); renderLikes(); });
+  });
+  const p = list[likeSel];
+  $('l-s-pkg').textContent = likeType === 'blue' ? '💗 200 LIKES · DAILY' : '⚡ 1,000 LIKES · DAILY';
+  $('l-s-dur').textContent = p[0];
+  $('l-s-likes').textContent = p[1];
+  $('l-s-price').textContent = money(p[2]);
+}
+document.querySelectorAll('.pkg-tab').forEach(b => {
+  b.addEventListener('click', () => { likeType = b.dataset.type; likeSel = 0; renderLikes(); });
+});
+$('l-order').addEventListener('click', () => {
+  const name = $('l-name').value.trim(), region = $('l-region').value, uid = $('l-uid').value.trim();
+  const payment = document.querySelector('input[name=l-pay]:checked');
+  if (!name || !region || !uid) {
+    alert($('lang').value === 'si' ? 'නම, Region සහ UID ඇතුළත් කරන්න.' : 'Please enter name, region and UID / profile link.');
+    return;
+  }
+  if (!payment) {
+    alert($('lang').value === 'si' ? 'ගෙවීමේ ක්‍රමය තෝරන්න.' : 'Please select a payment method.');
+    return;
+  }
+  const p = plans[likeType][likeSel];
+  const msg = `🔥 MAFIYA STORE — FF AUTO LIKES ORDER\n\n👤 Name: ${name}\n🌍 Region: ${region}\n🆔 UID / Profile: ${uid}\n📦 Package: ${likeType === 'blue' ? '💗 200 LIKES · DAILY' : '⚡ 1,000 LIKES · DAILY'}\n⏳ Duration: ${p[0]}\n❤️ Likes: ${p[1]}\n💰 Price: ${money(p[2])}\n💳 Payment: ${payment.value}\n📝 Note: ${$('l-note').value.trim() || 'None'}\n\nPlease confirm my order.`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+/* Init */
+$('year').textContent = new Date().getFullYear();
+applyLang();
+renderLikes();
+updateGTotal();
+</script>
+</body>
+</html>
